@@ -490,6 +490,31 @@ return [
             ],
         ],
 
+        /*
+        |--------------------------------------------------------------------------
+        | Menu DESPACHO
+        |--------------------------------------------------------------------------
+        */
+
+        [
+            'text' => 'Documentos Recibidos',
+            'icon' => 'fa-solid fa-file-circle-check',
+            'can'  => 'secretario',
+            'submenu' => [
+                [
+                    'text' => 'Nuevo registro',
+                    'url'  => 'admin/documentosRecibidosCreate',
+                    'icon' => 'fa-solid fa-list',
+                ],
+                [
+                    'text' => 'Panel de Control',
+                    'url'  => 'admin/documentosRecibidos/documentosRecibidosPanelDeControl',
+                    'icon' => 'fa-solid fa-file-circle-plus',
+                ],
+                
+            ],
+        ],
+
         [
             'text' => 'Directorio',
             'url' => 'admin/directorio/index',
