@@ -25,15 +25,19 @@ class AppServiceProvider extends ServiceProvider
         // Ajuste para el campo de correo en la tabla users
         Schema::defaultStringLength(191);
 
-
         // Menu para Administradores
         Gate::define('admin', function ($user) {
             return $user->role === 'admin';
         });
 
-        // Menu para OPERARATIVO
-        Gate::define('operativo', function ($user) {
-            return $user->role === 'operativo';
+        // Menu para DESPACHO
+        Gate::define('secretario', function ($user) {
+            return $user->role === 'secretario';
+        });
+
+        // Menu de SUBSECRETARIO
+        Gate::define('subsecretario', function ($user) {
+            return $user->role === 'subsecretario';
         });
 
         // Menu de SUBDIRECTOR
@@ -41,19 +45,20 @@ class AppServiceProvider extends ServiceProvider
             return $user->role === 'subdirector';
         });
 
-        // Menu para JEFE DE DEPARTAMENTO
-        Gate::define('jefeDepartamento', function ($user) {
-            return $user->role === 'jefeDepartamento';
-        });
-
         // Menu para TITULAR DE UNIDAD
         Gate::define('titularUnidad', function ($user) {
             return $user->role === 'titularUnidad';
         });
 
-        // Menu para DESPACHO
-        Gate::define('despacho', function ($user) {
-            return $user->role === 'despacho';
+        // Menu para JEFE DE DEPARTAMENTO
+        Gate::define('jefeDepartamento', function ($user) {
+            return $user->role === 'jefeDepartamento';
         });
+
+        // Menu para OPERARATIVO
+        Gate::define('operativo', function ($user) {
+            return $user->role === 'operativo';
+        });
+        
     }
 }
