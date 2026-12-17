@@ -36,8 +36,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Menu de SUBSECRETARIO
-        Gate::define('subsecretario', function ($user) {
-            return $user->role === 'subsecretario';
+        Gate::define('subSecretario', function ($user) {
+            return $user->role === 'subSecretario';
         });
 
         // Menu de SUBDIRECTOR

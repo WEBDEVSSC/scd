@@ -3,6 +3,7 @@
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\DirectorioController;
 use App\Http\Controllers\DocumentoController;
+use App\Http\Controllers\DocumentoInstitucionalController;
 use App\Http\Controllers\DocumentoRecibidoController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\UsuarioController;
@@ -121,6 +122,20 @@ Route::middleware(['auth'])->group(function ()
 
   // Ruta para mostrar el perfil del Usuario
   Route::get('admin/usuarios/miPerfil/{id}',[UsuarioController::class,'miPerfil'])->name('miPerfil');
+
+  /*******************************************************************************************
+   * 
+   * 
+   * MODULO DE OFICIOS MEMORANDUMS
+   * 
+   * 
+   ******************************************************************************************/
+
+  Route::get('admin/documentacion-institucional/oficios/index',[DocumentoInstitucionalController::class, 'indexOficio'])->name('indexOficio');
+
+  Route::get('admin/documentacion-institucional/oficios/create',[DocumentoInstitucionalController::class, 'createOficio'])->name('createOficio');
+
+  Route::post('admin/documentacion-institucional/oficios/store',[DocumentoInstitucionalController::class, 'storeOficio'])->name('storeOficio');
 
 
   /*******************************************************************************************

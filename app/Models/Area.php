@@ -9,5 +9,20 @@ class Area extends Model
 {
     use HasFactory;
 
-    protected $table = 'areas'; // Nombre de la tabla
+    protected $table = 'areas'; 
+
+    public function oficios()
+    {
+        return $this->hasMany(ConsecutivoOficio::class, 'area_id');
+    }
+
+    public function oficiosEmitidos()
+    {
+        return $this->hasMany(ConsecutivoOficio::class, 'emisor_id');
+    }
+
+    public function oficiosRecibidos()
+    {
+        return $this->hasMany(ConsecutivoOficio::class, 'destinatario_id');
+    }
 }

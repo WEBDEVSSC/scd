@@ -32,6 +32,15 @@ class DocumentoRecibidoController extends Controller
         $user = Auth::user();
 
        // Filtramos el index por nivel
+       // SUBSECRETARIAS
+       if($user->nivel == 2)
+       {
+            $documentos = DocumentoRecibido::where('subsecretaria_id', $user->id_area)
+                ->where('status', 'NUEVO')    
+                ->orderBy('id','DESC')
+                ->get();
+       }
+       // SUBDIRECTORES
        if($user->nivel == 3)
        {
             $documentos = DocumentoRecibido::where('subdireccion_id', $user->id_area)
@@ -64,7 +73,14 @@ class DocumentoRecibidoController extends Controller
         $user = Auth::user();
 
        // Filtramos el index por nivel
-       if($user->nivel == 3)
+       if($user->nivel == 2)
+       {
+            $documentos = DocumentoRecibido::where('subsecretaria_id', $user->id_area)
+                ->where('status', 'NUEVO')    
+                ->orderBy('id','DESC')
+                ->get();
+       }
+       elseif($user->nivel == 3)
        {
             $documentos = DocumentoRecibido::where('subdireccion_id', $user->id_area)
                 ->where('status', 'NUEVO')    
@@ -231,6 +247,25 @@ class DocumentoRecibidoController extends Controller
         $nombreTitular = NULL;
         $subdireccion = NULL;
         $nombreSubdireccion = NULL;
+        $subsecretaria = NULL;
+        $nombreSubsecretaria = NULL;
+
+        // SUBSECRETARIO
+        if($user->nivel == 2)
+        {
+            // Comsultamos la subdireccion
+            $subsecretaria = $user->id_area;
+
+            $subsecretariaLabel = Area::findOrFail($subsecretaria);
+
+            $ultimoConsecutivo = DocumentoRecibido::where('subsecretaria_id', $subsecretaria)->max('consecutivo');
+
+            $consecutivo = $ultimoConsecutivo ? $ultimoConsecutivo + 1 : 1;
+
+            $nombreSubsecretaria = $subsecretariaLabel->nombre;
+        }
+
+        
 
         // SUBDIRECCION
         if($user->nivel == 3)
@@ -282,6 +317,9 @@ class DocumentoRecibidoController extends Controller
         $documentoRecibido->anexo_descripcion = $request->anexo_descripcion;
         $documentoRecibido->contenido = $request->contenido;
 
+        $documentoRecibido->subsecretaria_id = $subsecretaria;
+        $documentoRecibido->subsecretaria = $nombreSubsecretaria;
+
         $documentoRecibido->subdireccion_id = $subdireccion;
         $documentoRecibido->subdireccion = $nombreSubdireccion;
 
@@ -301,6 +339,11 @@ class DocumentoRecibidoController extends Controller
         
         // Consultamos el id del usuario
         $user = Auth::user();
+
+        if($user->nivel == 2)
+        {            
+            $listaDepartamentos = Area::where('subsecretaria',$user->id_area)->get();
+        }
 
         if($user->nivel == 3)
         {            
@@ -616,8 +659,14 @@ class DocumentoRecibidoController extends Controller
     {
         // Consultamos el id del usuario
         $user = Auth::user();  
-        
-        if($user->nivel == 3)
+
+        if($user->nivel == 2)
+        {            
+            $documentos = documentoRecibido::where('subsecretaria_id',$user->id_area)
+            ->orderBy('created_at','DESC')
+            ->get();
+        }        
+        elseif($user->nivel == 3)
         {            
             $documentos = documentoRecibido::where('subdireccion_id',$user->id_area)
             ->orderBy('created_at','DESC')

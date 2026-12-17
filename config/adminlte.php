@@ -423,6 +423,25 @@ return [
         ],
 
         [
+            'text' => 'Doc Institucional',
+            'icon' => 'fa-solid fa-file-signature', 
+            'can' => 'subdirector',     
+            'submenu' => [
+                [
+                    'text' => 'Oficios',
+                    'url'  => 'admin/documentacion-institucional/oficios/index',
+                    'icon' => 'fa-solid fa-list',
+                ],
+                [
+                    'text' => 'Memorandums',
+                    'url'  => 'admin/documentosRecibidosCreate',
+                    'icon' => 'fa-solid fa-list',
+                ],
+                
+            ],   
+        ],
+
+        [
             'text' => 'Configuración',
             'icon' => 'fa-solid fa-gears',
             'can'  => 'subdirector',
@@ -510,6 +529,65 @@ return [
                     'text' => 'Panel de Control',
                     'url'  => 'admin/documentosRecibidos/documentosRecibidosPanelDeControl',
                     'icon' => 'fa-solid fa-file-circle-plus',
+                ],
+                
+            ],
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | Menu TITULARES DE UNIDAD
+        |--------------------------------------------------------------------------
+        */
+
+        [
+            'text' => 'Documentos Recibidos',
+            'icon' => 'fa-solid fa-file-circle-check',
+            'can'  => 'subSecretario',
+            'submenu' => [
+                [
+                    'text' => 'Nuevo registro',
+                    'url'  => 'admin/documentosRecibidosCreate',
+                    'icon' => 'fa-solid fa-list',
+                ],
+                [
+                    'text' => 'Panel de Control',
+                    'url'  => 'admin/documentosRecibidos/documentosRecibidosPanelDeControl',
+                    'icon' => 'fa-solid fa-file-circle-plus',
+                ],
+                [
+                    'text' => 'Documentos Nuevos',
+                    'url'  => 'admin/documentosRecibidos',
+                    'icon' => 'fa-solid fa-file-circle-plus',
+                ],
+                [
+                    'text' => 'Documentos Turnados',
+                    'url'  => 'admin/documentosRecibidosTurnados',
+                    'icon' => 'fa-solid fa-box-archive',
+                ],
+                [
+                    'text' => 'Documentos Atendidos',
+                    'url'  => 'admin/documentosRecibidosAtendidos',
+                    'icon' => 'fa-solid fa-box-archive',
+                ],
+            ],
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | Menu CONFIGURACION
+        |--------------------------------------------------------------------------
+        */
+
+        [
+            'text' => 'Configuración',
+            'icon' => 'fa-solid fa-gears',
+            'can'  => 'subSecretario',
+            'submenu' => [
+                [
+                    'text' => 'Mis Áreas',
+                    'url'  => 'admin/configuracion/misAreas',
+                    'icon' => 'fa-solid fa-check-to-slot',
                 ],
                 
             ],
