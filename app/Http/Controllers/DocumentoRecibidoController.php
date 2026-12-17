@@ -37,15 +37,15 @@ class DocumentoRecibidoController extends Controller
        {
             $documentos = DocumentoRecibido::where('subsecretaria_id', $user->id_area)
                 ->where('status', 'NUEVO')    
-                ->orderBy('id','DESC')
+                ->orderBy('created_at','DESC')
                 ->get();
        }
        // SUBDIRECTORES
-       if($user->nivel == 3)
+       elseif($user->nivel == 3)
        {
             $documentos = DocumentoRecibido::where('subdireccion_id', $user->id_area)
                 ->where('status', 'NUEVO')    
-                ->orderBy('id','DESC')
+                ->orderBy('created_at','DESC')
                 ->get();
        }
 
@@ -54,7 +54,7 @@ class DocumentoRecibidoController extends Controller
        {
             $documentos = DocumentoRecibido::where('titular_id', $user->id_area)
                 ->where('status', 'NUEVO')    
-                ->orderBy('id','DESC')
+                ->orderBy('created_at','DESC')
                 ->get();
        }
        else
@@ -112,7 +112,14 @@ class DocumentoRecibidoController extends Controller
         $user = Auth::user();
 
        // Filtramos el index por nivel
-       if($user->nivel == 3)
+       if($user->nivel == 2)
+        {            
+            $documentos = documentoRecibido::where('subsecretaria_id',$user->id_area)
+            ->where('status', 'TURNADO A AREA')  
+            ->orderBy('created_at','DESC')
+            ->get();
+        }  
+       elseif($user->nivel == 3)
        {
             $documentos = DocumentoRecibido::where('subdireccion_id', $user->id_area)
                 ->where('status', 'TURNADO A AREA')    
@@ -144,6 +151,13 @@ class DocumentoRecibidoController extends Controller
         $user = Auth::user();
 
        // Filtramos el index por nivel
+       if($user->nivel == 2)
+        {            
+            $documentos = documentoRecibido::where('subsecretaria_id',$user->id_area)
+            ->where('status', 'ATENDIDO')  
+            ->orderBy('created_at','DESC')
+            ->get();
+        }  
        if($user->nivel == 3)
        {
             $documentos = DocumentoRecibido::where('subdireccion_id', $user->id_area)
