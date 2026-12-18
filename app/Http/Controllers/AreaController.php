@@ -211,9 +211,13 @@ class AreaController extends Controller
         $user = Auth::user();
 
         // Hacemos el filtro por nivel de usuario
-
+        if($user->nivel == 2)
+        {
+            $areas = Area::where('subsecretaria',$user->id_area)
+                ->get();
+        }
         // Subdirecciones
-        if($user->nivel == 3)
+        elseif($user->nivel == 3)
         {
             $areas = Area::where('subdireccion',$user->id_area)
                 ->get();
