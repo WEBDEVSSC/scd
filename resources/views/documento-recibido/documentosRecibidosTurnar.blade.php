@@ -77,9 +77,43 @@
                     @endif
                 </div>
 
+                <div class="bg-light p-3 rounded mb-4 border">
+                    <div class="row">
+                        <div class="col-12 col-md-8 mb-2 mb-md-0">
+                            <strong>Turnado a:</strong>
+
+                            <ul class="list-group list-group-flush mt-2 mb-0">
+                                @forelse ($listaTurnados as $turnado)
+                                    <li class="list-group-item bg-transparent px-0 py-2 d-flex justify-content-between align-items-center flex-wrap">
+                                        <span class="text-purple font-weight-bold mr-2">
+                                            <i class="fas fa-share mr-2 text-muted"></i>
+                                            {{ $turnado->turnado_area_label ?? 'Área desconocida' }}
+                                        </span>
+                                        <span class="badge badge-light border text-muted font-weight-normal px-2 py-1">
+                                            <i class="far fa-calendar-alt mr-1"></i>
+                                            {{ $turnado->turnado_area_fecha ? \Carbon\Carbon::parse($turnado->turnado_area_fecha)->format('d-m-Y H:i:s') : 'S/N' }}
+                                        </span>
+                                    </li>
+                                @empty
+                                    <li class="list-group-item bg-transparent px-0 py-1 text-muted font-italic">
+                                        Sin turnados registrados
+                                    </li>
+                                @endforelse
+                            </ul>
+                        </div>
+                    </div>
+
+                    @if (is_null($documento->documento))
+                        <div class="alert alert-danger mt-3 mb-0">
+                            <i class="fas fa-exclamation-triangle mr-1"></i>
+                            <strong>El registro no tiene el documento escaneado en formato PDF</strong>
+                        </div>
+                    @endif
+                </div>
+
                 {{-- Selección de Departamento --}}
                 <div class="row">
-                    <div class="col-md-6 form-group">
+                    <div class="col-md-12 form-group">
                         <label for="departamento_id" class="font-weight-bold text-dark">Departamento a Turnar</label>
                         <select name="departamento_id"
                                 id="departamento_id"

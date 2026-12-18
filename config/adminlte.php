@@ -425,7 +425,7 @@ return [
         [
             'text' => 'Doc Institucional',
             'icon' => 'fa-solid fa-file-signature', 
-            'can' => 'subdirector',     
+            'can' => 'subdirectorESSS',     
             'submenu' => [
                 [
                     'text' => 'Oficios',
@@ -439,6 +439,13 @@ return [
                 ],
                 
             ],   
+        ],
+
+        [
+            'text' => 'Subsecretaría',
+            'icon' => 'fa-solid fa-building-user',
+            'url'  => 'admin/documentosRecibidosCreate',
+            'can'  => 'subdirector',
         ],
 
         [
@@ -540,6 +547,8 @@ return [
         |--------------------------------------------------------------------------
         */
 
+        
+
         [
             'text' => 'Documentos Recibidos',
             'icon' => 'fa-solid fa-file-circle-check',
@@ -572,6 +581,8 @@ return [
                 ],
             ],
         ],
+
+        
 
         /*
         |--------------------------------------------------------------------------

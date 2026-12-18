@@ -181,6 +181,8 @@ Route::middleware(['auth'])->group(function ()
 
   Route::get('admin/documentosRecibidos',[DocumentoRecibidoController::class, 'documentosRecibidos'])->name('documentosRecibidos');
 
+  Route::get('admin/documentosTurnados/subsecretaria',[DocumentoRecibidoController::class, 'documentosTurnadosSubsecretaria'])->name('documentosTurnadosSubsecretaria');
+
   Route::get('admin/documentosRecibidosIndex',[DocumentoRecibidoController::class, 'documentosRecibidosIndex'])->name('documentosRecibidosIndex');
 
   Route::get('admin/documentosRecibidosTurnados',[DocumentoRecibidoController::class, 'documentosRecibidosTurnados'])->name('documentosRecibidosTurnados');

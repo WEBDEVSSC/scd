@@ -357,19 +357,26 @@ class DocumentoRecibidoController extends Controller
         if($user->nivel == 2)
         {            
             $listaDepartamentos = Area::where('subsecretaria',$user->id_area)->get();
+
+            $listaTurnados = DocumentoRecibido::where('folio',$documento->folio)
+            ->get();
         }
 
         if($user->nivel == 3)
         {            
             $listaDepartamentos = Area::where('subdireccion',$user->id_area)->get();
+            $listaTurnados = DocumentoRecibido::where('folio',$documento->folio)
+            ->get();
         }
 
         elseif($user->nivel == 6)
         {            
             $listaDepartamentos = Area::where('unidad',$user->id_area)->get();
+            $listaTurnados = DocumentoRecibido::where('folio',$documento->folio)
+            ->get();
         }
 
-        return view('documento-recibido.documentosRecibidosTurnar', compact('listaDepartamentos','documento'));
+        return view('documento-recibido.documentosRecibidosTurnar', compact('listaDepartamentos','documento','listaTurnados'));
     }
 
     public function documentosRecibidosTurnarStore(Request $request, $id)
@@ -734,5 +741,27 @@ class DocumentoRecibidoController extends Controller
         $documentoRecibido->delete();
 
         return redirect()->route('documentosRecibidosPanelDeControl')->with('delete', 'El documento se elimino correctamente.');  
+    }
+
+    public function documentosTurnadosSubsecretaria()
+    {
+        // Capturamos los datos del usuario que inicio sesion
+        $user = Auth::user();
+
+        // Filtramos el index por nivel
+        if($user->nivel == 2)
+        {
+            $documentos = DocumentoRecibido::where('subsecretaria_id', $user->id_area)
+                ->where('status', 'TURNADO A AREA')    
+                ->orderBy('created_at','DESC')
+                ->get();
+        }
+        else
+        {
+            $documentos = collect();
+        }
+
+        // Retornamos la vista con el objeto documentos
+        return view('documento-recibido.documentosTurnadosSubsecretaria', compact('documentos','user'));
     }
 }
