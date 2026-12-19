@@ -444,7 +444,7 @@ return [
         [
             'text' => 'Subsecretaría',
             'icon' => 'fa-solid fa-building-user',
-            'url'  => 'admin/documentosRecibidosCreate',
+            'url'  => 'admin/documentosTurnados/subsecretaria',
             'can'  => 'subdirector',
         ],
 

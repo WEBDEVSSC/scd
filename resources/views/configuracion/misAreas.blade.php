@@ -53,6 +53,7 @@
                     <thead class="bg-light">
                         <tr>
                             <th class="text-center" style="width: 50px;">ID</th>
+                            <th class="text-center" style="width: 50px;">TIPO</th>
                             <th>NOMBRE</th>
                             <th>RESPONSABLE</th>
                             <th>SIGLAS</th>
@@ -66,6 +67,7 @@
                         @foreach($areas as $area)
                             <tr>
                                 <td class="text-center font-weight-bold text-secondary">{{ $area->id }}</td>
+                                <td class="text-center font-weight-bold text-secondary">{{ $area->tipo }}</td>
                                 <td class="font-weight-bold text-dark">{{ $area->nombre }}</td>
                                 <td class="text-secondary">{{ $area->responsable }}</td>
                                 <td>
