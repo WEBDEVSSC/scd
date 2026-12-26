@@ -41,8 +41,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Menu de SUBDIRECTOR
-        Gate::define('subdirector', function ($user) {
-            return $user->role === 'subdirector';
+        Gate::define('subDirector', function ($user) {
+            return $user->role === 'subDirector';
         });
 
         // Menu para TITULAR DE UNIDAD

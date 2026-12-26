@@ -406,7 +406,7 @@ return [
         [
             'text' => 'Documentos Recibidos',
             'icon' => 'fa-solid fa-file-circle-check',
-            'can'  => 'subdirector',
+            'can'  => 'subDirector',
             'submenu' => [
                 [
                     'text' => 'Nuevo registro',
@@ -425,7 +425,7 @@ return [
         [
             'text' => 'Doc Institucional',
             'icon' => 'fa-solid fa-file-signature', 
-            'can' => 'subdirectorESSS',     
+            'can' => 'subDirector',     
             'submenu' => [
                 [
                     'text' => 'Oficios',
@@ -445,13 +445,13 @@ return [
             'text' => 'Subsecretaría',
             'icon' => 'fa-solid fa-building-user',
             'url'  => 'admin/documentosTurnados/subsecretaria',
-            'can'  => 'subdirector',
+            'can'  => 'subDirector',
         ],
 
         [
             'text' => 'Configuración',
             'icon' => 'fa-solid fa-gears',
-            'can'  => 'subdirector',
+            'can'  => 'subDirector',
             'submenu' => [
                 [
                     'text' => 'Mis Áreas',
