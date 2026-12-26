@@ -13,14 +13,22 @@ class AreasNivelSeeder extends Seeder
      */
     public function run(): void
     {
-        //
-        AreasNivel::insert([
+       $niveles = [
             ['nivel' => 'DESPACHO'],
             ['nivel' => 'SUBSECRETARIA'],
             ['nivel' => 'SUBDIRECCION'],
             ['nivel' => 'JEFATURA'],
             ['nivel' => 'AREA'],
             ['nivel' => 'UNIDAD'],
-        ]);
+        ];
+
+        foreach ($niveles as $nivel) {
+            AreasNivel::updateOrCreate(
+                ['nivel' => $nivel['nivel']],
+                $nivel
+            );
+        }
+
+        $this->command?->info('AreasNivelSeeder: ' . count($niveles) . ' niveles insertados o actualizados correctamente.');
     }
 }

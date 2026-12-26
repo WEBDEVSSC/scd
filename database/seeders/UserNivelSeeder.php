@@ -12,8 +12,6 @@ class UserNivelSeeder extends Seeder
      */
     public function run(): void
     {
-        $now = now();
-
         $niveles = [
             ['nivel' => 'ADMIN', 'role' => 'admin'],
             ['nivel' => 'SECRETARIO', 'role' => 'secretario'],
@@ -24,16 +22,13 @@ class UserNivelSeeder extends Seeder
             ['nivel' => 'OPERATIVO', 'role' => 'operativo'],
         ];
 
-        $rows = array_map(fn (array $item) => [
-            ...$item,
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], $niveles);
+        foreach ($niveles as $nivel) {
+            UsersNivel::updateOrCreate(
+                ['nivel' => $nivel['nivel']],
+                ['role' => $nivel['role']]
+            );
+        }
 
-        UsersNivel::upsert(
-            $rows,
-            ['nivel'], // Ajusta si tu índice único es otro (p. ej. ['role'])
-            ['role', 'updated_at']
-        );
+        $this->command?->info('UserNivelSeeder: ' . count($niveles) . ' niveles insertados o actualizados correctamente.');
     }
 }

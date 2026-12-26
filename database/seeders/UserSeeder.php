@@ -21,5 +21,7 @@ class UserSeeder extends Seeder
             'password' => Hash::make('12345'), 
             'role' => 'admin', 
         ]);
+
+        $this->command?->info('UserSeeder: Usuario Administrador insertado o actualizado correctamente.');
     }
 }
