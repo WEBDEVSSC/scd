@@ -58,7 +58,9 @@
         <div class="col-xl-3 col-md-6 col-12 mb-3">
             <div class="small-box bg-info elevation-2">
                 <div class="inner">
-                    <h3>{{ $totalRegistrosSubdireccion ?? 0 }}</h3>
+                    <h3>
+                        {{ $metricasDocumentos['total'] }}
+                    </h3>
                     <p class="mb-0">Total Recibidos</p>
                 </div>
                 <div class="icon">
@@ -72,7 +74,9 @@
         <div class="col-xl-3 col-md-6 col-12 mb-3">
             <div class="small-box bg-warning elevation-2">
                 <div class="inner">
-                    <h3>{{ $totalRegistrosSubdireccionNuevos ?? 0 }}</h3>
+                    <h3>
+                        {{ $metricasDocumentos['nuevos'] }}
+                    </h3>
                     <p class="mb-0">Nuevos Sin Revisar</p>
                 </div>
                 <div class="icon">
@@ -86,7 +90,9 @@
         <div class="col-xl-3 col-md-6 col-12 mb-3">
             <div class="small-box bg-primary elevation-2">
                 <div class="inner">
-                    <h3>{{ $totalRegistrosSubdireccionTurnados ?? 0 }}</h3>
+                    <h3>
+                        {{ $metricasDocumentos['turnados'] }}
+                    </h3>
                     <p class="mb-0">Turnados a Área</p>
                 </div>
                 <div class="icon">
@@ -100,7 +106,9 @@
         <div class="col-xl-3 col-md-6 col-12 mb-3">
             <div class="small-box bg-success elevation-2">
                 <div class="inner">
-                    <h3>{{ $totalRegistrosSubdireccionAtendidos ?? 0 }}</h3>
+                    <h3>
+                       {{ $metricasDocumentos['atendidos'] }}
+                    </h3>
                     <p class="mb-0">Atendidos / Concluidos</p>
                 </div>
                 <div class="icon">
@@ -171,17 +179,24 @@
             <div class="card elevation-2">
                 <div class="card-header">
                     <h3 class="card-title font-weight-bold">
-                        <i class="fas fa-tasks mr-1 text-info"></i> Eficiencia Operativa de la Subdirección
+                        <i class="fas fa-tasks mr-1 text-info"></i> Eficiencia Operativa
                     </h3>
                 </div>
                 <div class="card-body">
-                    @php
-                        $total = $totalRegistrosSubdireccion ?? 1;
-                        $total = $total == 0 ? 1 : $total;
+                   @php
+                        $metricas = $metricasDocumentos ?? [
+                            'total'     => 0,
+                            'nuevos'    => 0,
+                            'turnados'  => 0,
+                            'atendidos' => 0,
+                        ];
 
-                        $pctNuevos = round((($totalRegistrosSubdireccionNuevos ?? 0) / $total) * 100);
-                        $pctTurnados = round((($totalRegistrosSubdireccionTurnados ?? 0) / $total) * 100);
-                        $pctAtendidos = round((($totalRegistrosSubdireccionAtendidos ?? 0) / $total) * 100);
+                        $aplicaRol = in_array($user->role, ['subSecretario', 'subDirector'], true);
+                        $divisor   = max(1, (int) ($metricas['total'] ?? 0));
+
+                        $pctNuevos    = $aplicaRol ? round(((int) ($metricas['nuevos'] ?? 0) / $divisor) * 100) : 0;
+                        $pctTurnados  = $aplicaRol ? round(((int) ($metricas['turnados'] ?? 0) / $divisor) * 100) : 0;
+                        $pctAtendidos = $aplicaRol ? round(((int) ($metricas['atendidos'] ?? 0) / $divisor) * 100) : 0;
                     @endphp
 
                     <label class="mb-1">Porcentaje de Atendidos (Meta: > 80%)</label>
@@ -254,33 +269,53 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const ctx = document.getElementById('documentosStatusChart').getContext('2d');
+    document.addEventListener("DOMContentLoaded", function () {
+        const canvas = document.getElementById('documentosStatusChart');
+        if (!canvas || typeof Chart === 'undefined') {
+            return;
+        }
 
-            new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Nuevos', 'Turnados a Área', 'Atendidos'],
-                    datasets: [{
-                        data: [
-                            {{ $totalRegistrosSubdireccionNuevos ?? 0 }},
-                            {{ $totalRegistrosSubdireccionTurnados ?? 0 }},
-                            {{ $totalRegistrosSubdireccionAtendidos ?? 0 }}
-                        ],
-                        backgroundColor: ['#ffc107', '#007bff', '#28a745'],
-                        hoverOffset: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom'
-                        }
+        @php
+            $chartMetrics = $metricasDocumentos ?? [
+                'nuevos'    => 0,
+                'turnados'  => 0,
+                'atendidos' => 0,
+            ];
+        @endphp
+
+        const metrics = @json($chartMetrics);
+
+        const values = [
+            Number(metrics.nuevos ?? 0),
+            Number(metrics.turnados ?? 0),
+            Number(metrics.atendidos ?? 0),
+        ];
+
+        const existingChart = Chart.getChart(canvas);
+        if (existingChart) {
+            existingChart.destroy();
+        }
+
+        new Chart(canvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Nuevos', 'Turnados a Área', 'Atendidos'],
+                datasets: [{
+                    data: values,
+                    backgroundColor: ['#ffc107', '#007bff', '#28a745'],
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
                     }
                 }
-            });
+            }
         });
-    </script>
+    });
+</script>
 @stop

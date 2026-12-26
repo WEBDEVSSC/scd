@@ -29,31 +29,45 @@ class HomeController extends Controller
             $climaData['estado'] = $weatherService->parseWeatherCode($climaData['current']['weather_code']);
         }
 
-        // 2. Consultas de documentos
-        $subdireccionId = $user->id_area;
+        $columnaArea = match (true) {
+            $user->role === 'subSecretario' => 'subsecretaria_id',
+            $user->role === 'subDirector'  => 'subdireccion_id',
+            default                        => null,
+        };
 
-        $totalRegistrosSubdireccion = DocumentoRecibido::where('subdireccion_id', $subdireccionId)->count();
+        $metricasDocumentos = [
+            'total'     => 0,
+            'nuevos'    => 0,
+            'turnados'  => 0,
+            'atendidos' => 0,
+        ];
 
-        $counts = DocumentoRecibido::where('subdireccion_id', $subdireccionId)
-            ->selectRaw("
-                COUNT(CASE WHEN status = 'NUEVO' THEN 1 END) as nuevos,
-                COUNT(CASE WHEN status = 'TURNADO A AREA' THEN 1 END) as turnados,
-                COUNT(CASE WHEN status = 'ATENDIDO' THEN 1 END) as atendidos
-            ")
-            ->first();
+        if ($columnaArea !== null) {
+            $counts = DocumentoRecibido::query()
+                ->where($columnaArea, $user->id_area)
+                ->selectRaw("
+                    COUNT(*) as total,
+                    COUNT(CASE WHEN status = 'NUEVO' THEN 1 END) as nuevos,
+                    COUNT(CASE WHEN status = 'TURNADO A AREA' THEN 1 END) as turnados,
+                    COUNT(CASE WHEN status = 'ATENDIDO' THEN 1 END) as atendidos
+                ")
+                ->first();
 
-        $totalRegistrosSubdireccionNuevos = $counts->nuevos ?? 0;
-        $totalRegistrosSubdireccionTurnados = $counts->turnados ?? 0;
-        $totalRegistrosSubdireccionAtendidos = $counts->atendidos ?? 0;
+            if ($counts) {
+                $metricasDocumentos = [
+                    'total'     => (int) $counts->total,
+                    'nuevos'    => (int) $counts->nuevos,
+                    'turnados'  => (int) $counts->turnados,
+                    'atendidos' => (int) $counts->atendidos,
+                ];
+            }
+        }
 
         // 3. Enviar todo a la vista
         return view('home', compact(
-            'user', 
+            'user',
             'climaData',
-            'totalRegistrosSubdireccion', 
-            'totalRegistrosSubdireccionNuevos', 
-            'totalRegistrosSubdireccionTurnados', 
-            'totalRegistrosSubdireccionAtendidos'
+            'metricasDocumentos'
         ));
     }
 }
